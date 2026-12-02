@@ -9,7 +9,7 @@
     <script>
       // Apply the saved theme before the first paint (no flash). Kept in sync with useTheme() in lib.ts.
       (function () {
-        var pref = localStorage.getItem('tb-theme');
+        var pref = localStorage.getItem('im-theme');
         var dark = pref === 'dark' || (pref !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       })();

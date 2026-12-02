@@ -125,7 +125,7 @@ export const cx = (...names: (string | false | null | undefined)[]) => names.fil
 /* ---------- Theme ---------- */
 
 export type ThemePref = 'light' | 'dark' | 'system';
-const THEME_KEY = 'tb-theme';
+const THEME_KEY = 'im-theme';
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 function readThemePref(): ThemePref {

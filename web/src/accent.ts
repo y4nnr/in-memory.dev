@@ -54,7 +54,7 @@ export const ACCENTS: Accent[] = [
   },
 ];
 
-const KEY = 'tb-accent';
+const KEY = 'im-accent';
 
 const vars = (t: Tones) => `--accent: ${t.accent}; --accent-text: ${t.text}; --accent-soft: ${t.soft}; --accent-soft-text: ${t.softText};`;
 

@@ -1,6 +1,6 @@
 [Unit]
-Description=Cloudflare Tunnel for in-memory.dev (toolbox)
-After=network-online.target toolbox.service
+Description=Cloudflare Tunnel for in-memory.dev (The In-Memory Cookbook)
+After=network-online.target in-memory-dev.service
 Wants=network-online.target
 
 [Service]

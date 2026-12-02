@@ -212,7 +212,7 @@ function HowItsBuilt({ demo }: { demo: Demo }) {
         </Fragment>
       ))}
 
-      <p className="hint">Real keys are prefixed with your private namespace <code>tb:s:&lt;session&gt;:</code>. The full server code is in the Source tab.</p>
+      <p className="hint">Real keys are prefixed with your private namespace <code>im:s:&lt;session&gt;:</code>. The full server code is in the Source tab.</p>
     </section>
   );
 }

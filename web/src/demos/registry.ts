@@ -169,8 +169,8 @@ export const DEMOS: Demo[] = [
         why: 'One field per seat with its price. Each field expires on its own, so seats are released one by one.',
       },
       {
-        key: 'toolbox_seats', type: 'Function library',
-        shape: { kind: 'functions', library: 'toolbox_seats', fns: [['seat_toggle', 'check rules, flip one bit'], ['cart_add', 'selected bits → cart fields'], ['cart_checkout', 'cart fields → sold bits']] },
+        key: 'im_seats', type: 'Function library',
+        shape: { kind: 'functions', library: 'im_seats', fns: [['seat_toggle', 'check rules, flip one bit'], ['cart_add', 'selected bits → cart fields'], ['cart_checkout', 'cart fields → sold bits']] },
         why: 'Business rules executed atomically next to the data: no other command runs in between.',
       },
     ],
@@ -229,13 +229,13 @@ export const DEMOS: Demo[] = [
     types: ['Pub/Sub'], commands: ['PUBLISH', 'PSUBSCRIBE'],
     steps: [
       'Sending a message is a single PUBLISH on the chat channel. Valkey pushes it to every connected subscriber immediately.',
-      'The Node server holds one PSUBSCRIBE tb:s:*:chat for all visitors and forwards each message to the right browser over a WebSocket.',
+      'The Node server holds one PSUBSCRIBE im:s:*:chat for all visitors and forwards each message to the right browser over a WebSocket.',
       'Pub/Sub keeps nothing: subscribers that are offline miss the message, and there is no history. For durable messaging you would use a Stream instead.',
     ],
     flow: {
       actors: ACTORS,
       steps: [
-        { from: S, to: V, label: 'PSUBSCRIBE tb:s:*:chat   (once, at startup)' },
+        { from: S, to: V, label: 'PSUBSCRIBE im:s:*:chat   (once, at startup)' },
         { section: 'Alice sends a message' },
         { from: B, to: S, label: 'POST /api/chat {from: "Alice", text}' },
         { from: S, to: V, label: 'PUBLISH chat {"from":"Alice",…}' },

@@ -3,20 +3,20 @@ import { Valkey } from 'iovalkey';
 export const VALKEY_URL = process.env.VALKEY_URL ?? 'redis://127.0.0.1:6379';
 
 /** Main connection used by every demo. */
-export const db = new Valkey(VALKEY_URL, { connectionName: 'toolbox' });
+export const db = new Valkey(VALKEY_URL, { connectionName: 'in-memory-dev' });
 
 /** Dedicated connection for Pub/Sub (a subscribed connection can't run other commands). */
-export const sub = new Valkey(VALKEY_URL, { connectionName: 'toolbox-sub' });
+export const sub = new Valkey(VALKEY_URL, { connectionName: 'in-memory-dev-sub' });
 
 for (const [name, conn] of [['db', db], ['sub', sub]] as const) {
   conn.on('error', (err) => console.error(`[valkey:${name}]`, err.message));
 }
 
 /**
- * Every visitor gets their own key namespace: tb:s:<sessionId>:<name>.
+ * Every visitor gets their own key namespace: im:s:<sessionId>:<name>.
  * This keeps demos isolated and lets the monitor show each visitor only their own commands.
  */
-export const sessionPrefix = (sid: string) => `tb:s:${sid}:`;
+export const sessionPrefix = (sid: string) => `im:s:${sid}:`;
 export const key = (sid: string, name: string) => sessionPrefix(sid) + name;
 
 /** Loads (or replaces) a Lua function library — Valkey Functions, called with FCALL. */

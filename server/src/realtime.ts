@@ -35,9 +35,9 @@ function forwardMonitor(app: FastifyInstance) {
   app.addHook('onClose', async () => stop());
 }
 
-/** Chat messages are published to tb:s:<sid>:chat; one pattern subscription fans them out. */
+/** Chat messages are published to im:s:<sid>:chat; one pattern subscription fans them out. */
 async function startChatRelay() {
-  await sub.psubscribe('tb:s:*:chat');
+  await sub.psubscribe('im:s:*:chat');
   sub.on('pmessage', (_pattern: string, channel: string, message: string) => {
     const sid = channel.split(':')[2];
     try {

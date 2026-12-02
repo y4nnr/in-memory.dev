@@ -10,7 +10,7 @@ A site about Valkey, organised in three sections: a **use case library**, **case
 
 The use case library is an interactive showcase of Valkey data structures. Each page is a small, real application (a counter, a leaderboard, an API cache, seat booking with a cart, users and set algebra, a Pub/Sub chat, a nearby search and Connect 4). A live **monitor** shows every command each page sends to Valkey.
 
-Every visitor gets a private key namespace (`tb:s:<session>:…`) that is deleted after 24 h of inactivity, so the demos don't interfere with each other.
+Every visitor gets a private key namespace (`im:s:<session>:…`) that is deleted after 24 h of inactivity, so the demos don't interfere with each other.
 
 ## Stack
 
@@ -55,14 +55,14 @@ npm run typecheck
 
 Node and Valkey are installed in `~/.local/opt` (no root needed). Both run as **systemd user services** with lingering enabled, so they start at boot:
 
-- `toolbox-valkey.service`: Valkey on 127.0.0.1:6379 (config `~/.local/share/toolbox/valkey.conf`)
-- `toolbox.service`: the app on 0.0.0.0:3000
-- `toolbox-tunnel.service`: a Cloudflare Tunnel (`cloudflared` in `~/.local/opt/cloudflared`) that publishes the app at in-memory.dev; `www.in-memory.dev` is redirected to it by the app. The tunnel config and credentials live in `~/.cloudflared/` and are not part of this repository.
+- `in-memory-dev-valkey.service`: Valkey on 127.0.0.1:6379 (config `~/.local/share/in-memory-dev/valkey.conf`)
+- `in-memory-dev.service`: the app on 0.0.0.0:3000
+- `in-memory-dev-tunnel.service`: a Cloudflare Tunnel (`cloudflared` in `~/.local/opt/cloudflared`) that publishes the app at in-memory.dev; `www.in-memory.dev` is redirected to it by the app. The tunnel config and credentials live in `~/.cloudflared/` and are not part of this repository.
 
 Update after a change:
 
 ```bash
-npm run build && systemctl --user restart toolbox
+npm run build && systemctl --user restart in-memory-dev
 ```
 
-Logs: `journalctl --user -u toolbox -f`
+Logs: `journalctl --user -u in-memory-dev -f`

@@ -1,5 +1,5 @@
 {
-  "name": "toolbox",
+  "name": "in-memory-dev",
   "version": "1.0.0",
   "private": true,
   "description": "Interactive showcase of Valkey data structures and use cases",

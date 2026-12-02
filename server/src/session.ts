@@ -8,10 +8,10 @@ declare module 'fastify' {
   }
 }
 
-export const COOKIE = 'tb_sid';
+export const COOKIE = 'im_sid';
 const SID_RE = /^[A-Za-z0-9_-]{16}$/;
 const IDLE_MS = 24 * 3600 * 1000; // a visitor's data is removed after 24h of inactivity
-const SESSIONS = 'tb:sessions'; // sorted set: sessionId -> last seen (ms)
+const SESSIONS = 'im:sessions'; // sorted set: sessionId -> last seen (ms)
 
 const lastTouch = new Map<string, number>();
 

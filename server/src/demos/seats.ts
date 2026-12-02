@@ -8,7 +8,7 @@ export const MAX_SEATS = 4; // selected + in cart
 export const PRICE = 12;
 export const HOLD_SECONDS = 120; // each cart line expires on its own
 
-const FUNCTIONS = `#!lua name=toolbox_seats
+const FUNCTIONS = `#!lua name=im_seats
 
 -- KEYS: selected bitmap, sold bitmap, cart hash | ARGV: seat, max seats
 server.register_function('seat_toggle', function(keys, args)

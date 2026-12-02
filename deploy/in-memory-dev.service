@@ -1,10 +1,10 @@
 [Unit]
-Description=Valkey Toolbox web app
-After=toolbox-valkey.service
-Wants=toolbox-valkey.service
+Description=The In-Memory Cookbook web app (in-memory.dev)
+After=in-memory-dev-valkey.service
+Wants=in-memory-dev-valkey.service
 
 [Service]
-WorkingDirectory=%h/dev/valkey/toolbox
+WorkingDirectory=%h/dev/valkey/in-memory.dev
 ExecStart=%h/.local/opt/node/bin/node server/src/index.ts
 Environment=PORT=3000
 Environment=HOST=0.0.0.0

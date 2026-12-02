@@ -1,5 +1,5 @@
 // Chat — Pub/Sub: PUBLISH fans a message out to every subscriber, instantly, and keeps nothing.
-// The server holds one PSUBSCRIBE on tb:s:*:chat and relays messages to browsers over WebSocket
+// The server holds one PSUBSCRIBE on im:s:*:chat and relays messages to browsers over WebSocket
 // (see realtime.ts).
 import type { FastifyInstance } from 'fastify';
 import { db, key } from '../valkey.ts';
