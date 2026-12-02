@@ -1,0 +1,9 @@
+[Unit]
+Description=Valkey server for toolbox
+
+[Service]
+ExecStart=%h/.local/opt/valkey/bin/valkey-server %h/.local/share/toolbox/valkey.conf
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

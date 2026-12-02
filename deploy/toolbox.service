@@ -1,0 +1,16 @@
+[Unit]
+Description=Valkey Toolbox web app
+After=toolbox-valkey.service
+Wants=toolbox-valkey.service
+
+[Service]
+WorkingDirectory=%h/dev/valkey/toolbox
+ExecStart=%h/.local/opt/node/bin/node server/src/index.ts
+Environment=PORT=3000
+Environment=HOST=0.0.0.0
+Environment=VALKEY_URL=redis://127.0.0.1:6379
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
